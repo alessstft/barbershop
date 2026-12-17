@@ -2,7 +2,8 @@
 
 | Что | Ссылка |
 |---|---|
-| Сайт на GitHub Pages | [https://alessstft.github.io/barbershop/](https://alessstft.github.io/barbershop/) |
+| Сайт на Vercel (основной) | [https://tz-09-barbershop-feyd-klab-nine.vercel.app](https://tz-09-barbershop-feyd-klab-nine.vercel.app) |
+| Сайт на GitHub Pages (зеркало) | [https://alessstft.github.io/barbershop/](https://alessstft.github.io/barbershop/) |
 | Исходный код и документация | [репозиторий barbershop](https://github.com/alessstft/barbershop) |
 | Google Таблица заявок «FadeClub — Bookings», лист `leads` | создана; приёмник Apps Script развёрнут, URL `/exec` подключён в `contacts.html` |
 | Дашборд DataLens «ФЕЙД КЛАБ — first_visit_nov_2026» | не создан |
@@ -16,7 +17,7 @@
 
 **Доступ Viewer к ресурсу GA4 выдан:** не выдан — ресурс ещё не создан (e-mail Заказчика для доступа: `manager@fadeclub.example`).
 
-**Публикация:** сайт опубликован на GitHub Pages из ветки `main` (корень репозитория, добавлен `.nojekyll`) по адресу https://alessstft.github.io/barbershop/ . Vercel не использовался. В `contacts.html` подключён URL `/exec` веб-приложения Apps Script — форма отправляет заявки в лист `leads` Google Таблицы «FadeClub — Bookings».
+**Публикация:** сайт опубликован на Vercel — https://tz-09-barbershop-feyd-klab-nine.vercel.app (ветка `main`, корень репозитория), зеркало на GitHub Pages — https://alessstft.github.io/barbershop/ . В `contacts.html` подключён URL `/exec` веб-приложения Apps Script — форма отправляет заявки в лист `leads` Google Таблицы «FadeClub — Bookings».
 
 **Что лежит в репозитории:** 8 страниц и `404.html` (`index.html`, `services.html`, `masters.html`, `works.html`, `style-quiz.html`, `contacts.html`, `thanks.html`, `privacy.html`, `404.html`), `css/style.css`, `js/analytics.js`, `js/form.js`, `img/`, `files/price.pdf`, `apps-script/Code.gs`, `docs/prompts.md`, `docs/images.md`, `docs/events.md`, `docs/utm.csv`, `docs/report.md`, `docs/afisha.pdf`, `docs/qr-u-12.png`, `docs/leads-template.csv`, `screens/README.md`.
 
