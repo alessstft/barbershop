@@ -20,18 +20,28 @@
   }
 
   /* Единственное место в проекте, где вызывается gtag('event', ...). */
-  function track(name, params) {
+  function track(name, params, callback) {
     var eventName = snake(name);
     if (!EVENT_RE.test(eventName)) return;
     var out = {};
     var source = params || {};
     Object.keys(source).forEach(function (key) {
+      if (key === 'event_callback' || key === 'event_timeout') {
+        out[key] = source[key];
+        return;
+      }
       var paramName = snake(key);
       if (!EVENT_RE.test(paramName)) return;
       out[paramName] = clean(source[key]);
     });
+    if (typeof callback === 'function') {
+      out.event_callback = callback;
+      if (out.event_timeout == null) out.event_timeout = 1000;
+    }
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, out);
+    } else if (typeof callback === 'function') {
+      callback();
     }
   }
 
@@ -55,7 +65,28 @@
            срабатывает только он, без двойной отправки. */
         var trigger = event.target.closest ? event.target.closest('[data-event]') : el;
         if (trigger && trigger !== el) return;
-        track(el.dataset.event, paramsFromDataset(el));
+        var params = paramsFromDataset(el);
+        var href = el.getAttribute('href') || '';
+        var isInternalLink = el.tagName === 'A' && href && href.charAt(0) !== '#' &&
+          !el.target && !el.hasAttribute('download') &&
+          el.origin === window.location.origin &&
+          event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+        if (!isInternalLink) {
+          track(el.dataset.event, params);
+          return;
+        }
+        /* Ждём отправку события перед переходом, чтобы GA4 не потерял его
+           при переходе на другую страницу. */
+        event.preventDefault();
+        var destination = el.href;
+        var navigated = false;
+        function navigate() {
+          if (navigated) return;
+          navigated = true;
+          window.location.href = destination;
+        }
+        track(el.dataset.event, params, navigate);
+        setTimeout(navigate, 800);
       });
     });
   }

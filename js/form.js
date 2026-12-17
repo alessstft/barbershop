@@ -555,16 +555,22 @@
           utm_source: payload.utm_source
         };
         try { sessionStorage.setItem(BOOKING_KEY, JSON.stringify(booking)); } catch (e) { /* ignore */ }
+        var redirecting = false;
+        function goToThanks() {
+          if (redirecting) return;
+          redirecting = true;
+          window.location.href = 'thanks.html';
+        }
         track('generate_lead', {
           lead_service: payload.service,
           lead_master_level: payload.master_level,
           lead_source: payload.utm_source
-        });
+        }, goToThanks);
+        setTimeout(goToThanks, 1000);
         if (status) {
           status.textContent = 'Заявка принята. Номер ' + payload.request_id + '.';
           status.classList.add('is-ok');
         }
-        window.location.href = 'thanks.html';
       } catch (error) {
         serverError('Приёмник не принял заявку (' + error.message + '). Попробуйте ещё раз.');
       } finally {
