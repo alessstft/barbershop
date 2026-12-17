@@ -30,9 +30,11 @@
   var WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   var MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
-  function track(name, params) {
+  function track(name, params, callback) {
     if (window.FadeAnalytics && typeof window.FadeAnalytics.track === 'function') {
-      window.FadeAnalytics.track(name, params);
+      window.FadeAnalytics.track(name, params, callback);
+    } else if (typeof callback === 'function') {
+      callback();
     }
   }
 
