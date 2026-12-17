@@ -2,8 +2,8 @@
 
 | Что | Ссылка |
 |---|---|
-| Сайт на GitHub Pages | [https://alessstft.github.io/tz-09-barbershop-feyd-klab/](https://alessstft.github.io/tz-09-barbershop-feyd-klab/) |
-| Исходный код и документация | [репозиторий tz-09-barbershop-feyd-klab](https://github.com/alessstft/tz-09-barbershop-feyd-klab) |
+| Сайт на GitHub Pages | [https://alessstft.github.io/barbershop/](https://alessstft.github.io/barbershop/) |
+| Исходный код и документация | [репозиторий barbershop](https://github.com/alessstft/barbershop) |
 | Google Таблица заявок «FadeClub — Bookings», лист `leads` | не создана (подготовлены `docs/leads-template.csv` и `apps-script/Code.gs`) |
 | Дашборд DataLens «ФЕЙД КЛАБ — first_visit_nov_2026» | не создан |
 | Публикация в Instagram | не опубликована (аккаунт проекта и ManyChat не созданы) |
@@ -16,7 +16,7 @@
 
 **Доступ Viewer к ресурсу GA4 выдан:** не выдан — ресурс ещё не создан (e-mail Заказчика для доступа: `manager@fadeclub.example`).
 
-**Публикация:** сайт опубликован на GitHub Pages из ветки `main` (корень репозитория, добавлен `.nojekyll`) по адресу https://alessstft.github.io/tz-09-barbershop-feyd-klab/ . Vercel не использовался. В `contacts.html` поле `data-endpoint` пока пустое: после создания Google Таблицы и веб-приложения Apps Script вставьте URL `/exec` и запушьте изменение в `main` — сайт обновится автоматически.
+**Публикация:** сайт опубликован на GitHub Pages из ветки `main` (корень репозитория, добавлен `.nojekyll`) по адресу https://alessstft.github.io/barbershop/ . Vercel не использовался. В `contacts.html` поле `data-endpoint` пока пустое: после создания Google Таблицы и веб-приложения Apps Script вставьте URL `/exec` и запушьте изменение в `main` — сайт обновится автоматически.
 
 **Что лежит в репозитории:** 8 страниц и `404.html` (`index.html`, `services.html`, `masters.html`, `works.html`, `style-quiz.html`, `contacts.html`, `thanks.html`, `privacy.html`, `404.html`), `css/style.css`, `js/analytics.js`, `js/form.js`, `img/`, `files/price.pdf`, `apps-script/Code.gs`, `docs/prompts.md`, `docs/images.md`, `docs/events.md`, `docs/utm.csv`, `docs/report.md`, `docs/afisha.pdf`, `docs/qr-u-12.png`, `docs/leads-template.csv`, `screens/README.md`.
 
