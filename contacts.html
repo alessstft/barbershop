@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись и контакты — ФЕЙД КЛАБ</title>
+<meta name="description" content="Онлайн-запись в барбершоп «Фейд Клаб»: выберите дату и свободное время, оставьте заявку. Телефон, Telegram, WhatsApp, адрес и карта.">
+<meta property="og:title" content="Запись на время — ФЕЙД КЛАБ">
+<meta property="og:description" content="Выберите дату и свободное время. Ежедневно 10:00–22:00.">
+<meta property="og:image" content="https://alessstft.github.io/tz-09-barbershop-feyd-klab/img/og/og-contacts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTW9BPFMER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTW9BPFMER');
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/analytics.js" defer></script>
+<script src="js/form.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="ФЕЙД КЛАБ — на главную">
+      <span class="logo-mark">ФЕЙД КЛАБ</span>
+      <span class="logo-sub">барбершоп · Новоозёрск</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">Меню</button>
+    <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Услуги и цены</a>
+      <a href="masters.html">Мастера</a>
+      <a href="works.html">Работы</a>
+      <a href="style-quiz.html">Подбор стрижки</a>
+      <a href="contacts.html" aria-current="page">Запись и контакты</a>
+      <a class="nav-phone" href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Онлайн-запись</p>
+    <h1>Запись и контакты</h1>
+    <p>Выберите дату и свободное время, заполните форму — администратор подтвердит запись. Ежедневно 10:00–22:00.</p>
+  </div>
+</div>
+<section class="block" id="booking">
+  <div class="wrap">
+    <div class="booking-grid">
+      <div class="panel booking-calendar">
+        <h3>Дата визита</h3>
+        <p class="section-note">Календарь на 14 дней вперёд. Занятые слоты отмечены и недоступны для выбора.</p>
+        <div id="day-grid" class="day-grid" role="group" aria-label="Выбор даты"></div>
+        <h3>Свободное время</h3>
+        <p class="section-note">Слоты по 60 минут с 10:00 до 21:00. На «стрижку + бороду» — 90 минут. <span id="duration-note"></span></p>
+        <div id="slot-grid" class="slot-grid" role="group" aria-label="Выбор времени"></div>
+        <p id="slot-chosen" class="slot-chosen" aria-live="polite">Выберите дату и время.</p>
+      </div>
+      <form id="lead-form" class="lead panel" novalidate data-endpoint="">
+        <h2>Форма записи</h2>
+        <p class="section-note">Поля со звёздочкой обязательны. Покупка сертификата — выберите услугу «Сертификат».</p>
+        <input type="hidden" name="request_id" id="request_id" value="">
+        <input type="hidden" name="slot" id="slot" value="">
+        <input type="hidden" name="utm_source" value="">
+        <input type="hidden" name="utm_medium" value="">
+        <input type="hidden" name="utm_campaign" value="">
+        <input type="hidden" name="utm_content" value="">
+        <div class="field">
+          <label for="name">Имя *</label>
+          <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" required>
+          <p class="error" id="error-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон *</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" required>
+          <p class="hint">Формат: +7 и 10 цифр, например +7 (900) 000-00-00.</p>
+          <p class="error" id="error-phone" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com">
+          <p class="error" id="error-email" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="service">Услуга *</label>
+          <select id="service" name="service" required>
+            <option value="">Выберите услугу</option>
+            <option value="haircut">Стрижка</option>
+            <option value="beard">Моделирование бороды</option>
+            <option value="combo">Стрижка + борода (90 минут)</option>
+            <option value="kids">Детская стрижка (до 12 лет)</option>
+            <option value="father_son">«Отец + сын»</option>
+            <option value="gift_card">Сертификат</option>
+          </select>
+          <p class="error" id="error-service" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="master_level">Уровень мастера *</label>
+          <select id="master_level" name="master_level" required>
+            <option value="">Выберите уровень</option>
+            <option value="any">Любой мастер</option>
+            <option value="barber">Барбер</option>
+            <option value="top">Топ-барбер</option>
+            <option value="brand">Бренд-барбер</option>
+          </select>
+          <p class="error" id="error-master_level" role="alert"></p>
+          <p class="section-note" id="master-note" hidden></p>
+        </div>
+        <p class="error" id="error-slot" role="alert"></p>
+        <label class="consent" for="consent">
+          <input type="checkbox" id="consent" name="consent" value="on">
+          <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. *</span>
+        </label>
+        <p class="error" id="error-consent" role="alert"></p>
+        <div class="btn-row"><button type="submit" class="btn">Записаться</button></div>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        <p id="utm-line" class="utm-line"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="block" id="contacts">
+  <div class="wrap">
+    <div class="block-head"><h2>Контакты</h2><p>Позвоните, напишите в мессенджер или постройте маршрут до барбершопа.</p></div>
+    <div class="contact-grid">
+      <article class="contact-card">
+        <h3>Телефон и почта</h3>
+        <p><a href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a></p>
+        <p><a href="mailto:book@fadeclub.example" data-event="contact_click" data-contact-type="email">book@fadeclub.example</a></p>
+        <h3>Мессенджеры</h3>
+        <div class="messenger-row">
+          <a class="btn btn-dark" href="https://t.me/fadeclub_manager" target="_blank" rel="noopener" data-event="messenger_click" data-messenger="telegram">Написать в Telegram</a>
+          <a class="btn" href="https://wa.me/79009090990" target="_blank" rel="noopener" data-event="messenger_click" data-messenger="whatsapp">Написать в WhatsApp</a>
+        </div>
+      </article>
+      <article class="contact-card">
+        <h3>Адрес и карта</h3>
+        <p>614 111, г. Новоозёрск, ул. Кузнечная, д. 5.</p>
+        <p>Ежедневно 10:00–22:00.</p>
+        <a class="map-link" href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D0%BE%D0%B7%D1%91%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%2C%205" target="_blank" rel="noopener" data-event="map_open" data-map-service="yandex_maps">Открыть адрес на карте</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-logo">ФЕЙД КЛАБ</p>
+      <p>ООО «Фейд Клаб» · барбершоп</p>
+      <p>614 111, г. Новоозёрск, ул. Кузнечная, д. 5</p>
+    </div>
+    <div>
+      <p><a href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a></p>
+      <p><a href="mailto:book@fadeclub.example" data-event="contact_click" data-contact-type="email">book@fadeclub.example</a></p>
+      <p>Ежедневно 10:00–22:00</p>
+    </div>
+    <div>
+      <p class="footer-title">Соцсети</p>
+      <div class="socials">
+      <a href="https://www.instagram.com/fade_club_barber/" target="_blank" rel="noopener" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+      <a href="https://vk.com/fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+      <a href="https://t.me/fadeclub_manager" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+      <a href="https://www.youtube.com/@fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+      </div>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

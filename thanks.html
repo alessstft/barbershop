@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спасибо за запись — ФЕЙД КЛАБ</title>
+<meta name="description" content="Заявка в барбершоп «Фейд Клаб» принята. Номер записи, дата и время визита; добавьте визит в календарь.">
+<meta property="og:title" content="Спасибо за запись — ФЕЙД КЛАБ">
+<meta property="og:description" content="Запись принята. Добавьте визит в календарь.">
+<meta property="og:image" content="https://alessstft.github.io/tz-09-barbershop-feyd-klab/img/og/og-thanks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTW9BPFMER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTW9BPFMER');
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/analytics.js" defer></script>
+<script src="js/form.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="ФЕЙД КЛАБ — на главную">
+      <span class="logo-mark">ФЕЙД КЛАБ</span>
+      <span class="logo-sub">барбершоп · Новоозёрск</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">Меню</button>
+    <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Услуги и цены</a>
+      <a href="masters.html">Мастера</a>
+      <a href="works.html">Работы</a>
+      <a href="style-quiz.html">Подбор стрижки</a>
+      <a href="contacts.html">Запись и контакты</a>
+      <a class="nav-phone" href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Запись принята</p>
+    <h1>Спасибо</h1>
+    <p>Подтверждение записи в барбершоп «Фейд Клаб».</p>
+  </div>
+</div>
+<section class="block">
+  <div class="wrap">
+    <div class="thanks-box">
+      <div id="thanks-empty" hidden>
+        <h2>Заявка не найдена</h2>
+        <p>Похоже, страница открыта напрямую. Выберите дату и время на странице записи.</p>
+        <a class="btn" href="contacts.html">К записи</a>
+      </div>
+      <div id="thanks-details" hidden>
+        <p class="eyebrow">Номер записи</p>
+        <p class="booking-number" id="booking-id"></p>
+        <div class="booking-details">
+          <div><b>Услуга</b><span id="booking-service"></span></div>
+          <div><b>Мастер</b><span id="booking-master"></span></div>
+          <div><b>Дата и время</b><span id="booking-slot"></span></div>
+          <div><b>Адрес</b><span>614 111, г. Новоозёрск, ул. Кузнечная, д. 5</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="ics-download">Добавить в календарь</button>
+          <a class="btn btn-dark" href="contacts.html">Новая запись</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <div class="wrap">
+    <h2>Мы в соцсетях</h2>
+    <div class="socials thanks-socials">
+      <a href="https://www.instagram.com/fade_club_barber/" target="_blank" rel="noopener" data-event="social_click" data-network="instagram" data-page-section="thanks">Instagram</a>
+      <a href="https://vk.com/fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="thanks">ВКонтакте</a>
+      <a href="https://t.me/fadeclub_manager" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="thanks">Telegram</a>
+      <a href="https://www.youtube.com/@fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="thanks">YouTube</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-logo">ФЕЙД КЛАБ</p>
+      <p>ООО «Фейд Клаб» · барбершоп</p>
+      <p>614 111, г. Новоозёрск, ул. Кузнечная, д. 5</p>
+    </div>
+    <div>
+      <p><a href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a></p>
+      <p><a href="mailto:book@fadeclub.example" data-event="contact_click" data-contact-type="email">book@fadeclub.example</a></p>
+      <p>Ежедневно 10:00–22:00</p>
+    </div>
+    <div>
+      <p class="footer-title">Соцсети</p>
+      <div class="socials">
+      <a href="https://www.instagram.com/fade_club_barber/" target="_blank" rel="noopener" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+      <a href="https://vk.com/fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+      <a href="https://t.me/fadeclub_manager" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+      <a href="https://www.youtube.com/@fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+      </div>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

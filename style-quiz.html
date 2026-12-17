@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор стрижки по форме лица — ФЕЙД КЛАБ</title>
+<meta name="description" content="Пройдите тест из 4 вопросов и подберите стрижку по форме лица. После теста — промокод FIRST20 на первую стрижку −20 %.">
+<meta property="og:title" content="Подбор стрижки по форме лица — ФЕЙД КЛАБ">
+<meta property="og:description" content="Тест из 4 вопросов, рекомендации и промокод FIRST20.">
+<meta property="og:image" content="https://alessstft.github.io/tz-09-barbershop-feyd-klab/img/og/og-style-quiz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTW9BPFMER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTW9BPFMER');
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/analytics.js" defer></script>
+<script src="js/form.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href="index.html" aria-label="ФЕЙД КЛАБ — на главную">
+      <span class="logo-mark">ФЕЙД КЛАБ</span>
+      <span class="logo-sub">барбершоп · Новоозёрск</span>
+    </a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">Меню</button>
+    <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Услуги и цены</a>
+      <a href="masters.html">Мастера</a>
+      <a href="works.html">Работы</a>
+      <a href="style-quiz.html" aria-current="page">Подбор стрижки</a>
+      <a href="contacts.html">Запись и контакты</a>
+      <a class="nav-phone" href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Подбор стрижки</p>
+    <h1>Тест «Форма лица»</h1>
+    <p>Ответьте на 4 вопроса — подберём стрижку по форме лица и покажем промокод FIRST20 на первую стрижку −20 %.</p>
+  </div>
+</div>
+<section class="block">
+  <div class="wrap">
+    <form id="face-quiz" novalidate>
+    <fieldset class="quiz-question">
+      <legend>1. Какая у вас длина лица?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="oval"> Немного длиннее ширины, плавный овал</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="round"> Примерно равна ширине, мягкие линии</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="square"> Ширина близка к длине, выраженные углы</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="oblong"> Заметно больше ширины</label>
+    </fieldset>
+    <fieldset class="quiz-question">
+      <legend>2. Какая линия челюсти?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="oval"> Плавная, без резких углов</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="round"> Мягкая, округлая</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="square"> Широкая, с выраженными углами</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="oblong"> Узкая, плавно сужается к подбородку</label>
+    </fieldset>
+    <fieldset class="quiz-question">
+      <legend>3. Какой у вас лоб?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="oval"> Средней ширины, ровный</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="round"> Неширокий, округлый</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="square"> Широкий, прямой</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="oblong"> Высокий, средней ширины</label>
+    </fieldset>
+    <fieldset class="quiz-question">
+      <legend>4. Какие черты лица заметнее?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="oval"> Сбалансированные пропорции</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="round"> Полные щёки, мягкий контур</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="square"> Выраженные скулы и челюсть</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="oblong"> Вытянутые вертикальные линии</label>
+    </fieldset>
+      <p id="quiz-status" class="form-status is-error" role="status" aria-live="polite"></p>
+      <div class="btn-row"><button type="submit" class="btn">Показать результат</button></div>
+    </form>
+    <section id="quiz-result" class="quiz-result panel" hidden aria-live="polite">
+      <p class="eyebrow">Результат теста</p>
+      <h2>Ваша форма лица: <span id="face-shape-label"></span></h2>
+      <p>Рекомендованные стрижки — покажите мастеру или сохраните как идею для визита:</p>
+      <div id="quiz-recs" class="quiz-rec-grid"></div>
+      <div class="promo-box">
+        <p>Промокод на первую стрижку −20 %:</p>
+        <span class="promo-code">FIRST20</span>
+        <div class="btn-row"><button type="button" class="btn" id="promo-copy">Скопировать</button></div>
+        <p id="promo-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+      <div class="btn-row"><a class="btn btn-dark" href="contacts.html?service=haircut" data-event="cta_click" data-button-name="quiz_book" data-page-section="quiz">Записаться</a></div>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-logo">ФЕЙД КЛАБ</p>
+      <p>ООО «Фейд Клаб» · барбершоп</p>
+      <p>614 111, г. Новоозёрск, ул. Кузнечная, д. 5</p>
+    </div>
+    <div>
+      <p><a href="tel:+79009090990" data-event="contact_click" data-contact-type="phone">+7 (900) 909-09-90</a></p>
+      <p><a href="mailto:book@fadeclub.example" data-event="contact_click" data-contact-type="email">book@fadeclub.example</a></p>
+      <p>Ежедневно 10:00–22:00</p>
+    </div>
+    <div>
+      <p class="footer-title">Соцсети</p>
+      <div class="socials">
+      <a href="https://www.instagram.com/fade_club_barber/" target="_blank" rel="noopener" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a>
+      <a href="https://vk.com/fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a>
+      <a href="https://t.me/fadeclub_manager" target="_blank" rel="noopener" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+      <a href="https://www.youtube.com/@fadeclub_barber" target="_blank" rel="noopener" data-event="social_click" data-network="youtube" data-page-section="footer">YouTube</a>
+      </div>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
