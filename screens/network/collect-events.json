@@ -1,0 +1,148 @@
+{
+  "base": "https://tz-09-barbershop-feyd-klab-nine.vercel.app",
+  "checkedAt": "2026-12-18",
+  "measurementId": "G-VYX9BWJ7T5",
+  "realLeadRequestId": "REQ-BB636F53-9519-49DC-A451-BE6C33231AAC",
+  "events": [
+    {
+      "name": "page_view",
+      "type": "авто (gtag config)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/index.html?utm_source=instagram&utm_medium=social&utm_campaign=first_visit_nov_2026&utm_content=bio",
+      "params": "page_location, page_title",
+      "comment": "Enhanced measurement / gtag"
+    },
+    {
+      "name": "scroll",
+      "type": "авто (Enhanced measurement)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/index.html?utm_source=instagram&utm_medium=social&utm_campaign=first_visit_nov_2026&utm_content=bio",
+      "params": "percent_scrolled=90",
+      "comment": "прокрутка до 90 %"
+    },
+    {
+      "name": "click",
+      "type": "авто (Enhanced measurement)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "link_url=https://t.me/fadeclub_manager, outbound=true",
+      "comment": "клик по внешней ссылке"
+    },
+    {
+      "name": "file_download",
+      "type": "авто (Enhanced measurement)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/services.html",
+      "params": "file_name=/files/price.pdf, file_extension=pdf, link_url=https://tz-09-barbershop-feyd-klab-nine.vercel.app/files/price.pdf",
+      "comment": "скачивание прайса PDF; см. file_download-check.txt"
+    },
+    {
+      "name": "form_start",
+      "type": "авто (Enhanced measurement)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html?service=haircut",
+      "params": "form_id=lead-form",
+      "comment": "первое поле формы"
+    },
+    {
+      "name": "form_submit",
+      "type": "своё (form.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "form_id=lead-form",
+      "comment": "добавлено в form.js, т.к. Enhanced measurement не шлёт form_submit для AJAX-формы с preventDefault(); см. form_submit-check.txt"
+    },
+    {
+      "name": "generate_lead",
+      "type": "своё (form.js), ключевое",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html?utm_source=instagram&utm_medium=social&utm_campaign=first_visit_nov_2026&utm_content=bio",
+      "params": "lead_service=haircut, lead_master_level=any, lead_source=instagram",
+      "comment": "после ответа приёмника {\"ok\":true}; ключевое событие"
+    },
+    {
+      "name": "cta_click",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/index.html?utm_source=instagram&utm_medium=social&utm_campaign=first_visit_nov_2026&utm_content=bio",
+      "params": "button_name=hero_trial, page_section=hero",
+      "comment": "клик по кнопке «Записаться»"
+    },
+    {
+      "name": "service_view",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/services.html",
+      "params": "service_name=haircut",
+      "comment": "клик по услуге"
+    },
+    {
+      "name": "master_view",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/masters.html",
+      "params": "master_level=barber, master_id=filter_barber",
+      "comment": "фильтр/карточка мастера"
+    },
+    {
+      "name": "works_filter",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/works.html",
+      "params": "haircut_type=fade",
+      "comment": "фильтр работ"
+    },
+    {
+      "name": "face_quiz_complete",
+      "type": "своё (form.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/style-quiz.html",
+      "params": "face_shape=oval",
+      "comment": "прохождение квиза из 4 вопросов"
+    },
+    {
+      "name": "slot_select",
+      "type": "своё (form.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html?service=haircut",
+      "params": "slot_date=2026-12-19, slot_time=18:00, weekday=суббота",
+      "comment": "выбор слота 19.12.2026 18:00"
+    },
+    {
+      "name": "gift_card_click",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/index.html?utm_source=instagram&utm_medium=social&utm_campaign=first_visit_nov_2026&utm_content=bio",
+      "params": "gift_amount=2000",
+      "comment": "клик по сертификату"
+    },
+    {
+      "name": "contact_click",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "contact_type=phone",
+      "comment": "клик по телефону/e-mail"
+    },
+    {
+      "name": "messenger_click",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "messenger=telegram / whatsapp",
+      "comment": "клик по кнопке мессенджера"
+    },
+    {
+      "name": "social_click",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "network=instagram, page_section=footer",
+      "comment": "клик по соцсети в подвале"
+    },
+    {
+      "name": "form_error",
+      "type": "своё (form.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "field_name=phone, error_type=format",
+      "comment": "неверный телефон 123; см. form_submit-check.txt"
+    },
+    {
+      "name": "promo_copy",
+      "type": "своё (form.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/style-quiz.html",
+      "params": "promo_code=FIRST20",
+      "comment": "копирование промокода"
+    },
+    {
+      "name": "map_open",
+      "type": "своё (analytics.js)",
+      "dl": "https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html",
+      "params": "map_service=yandex_maps",
+      "comment": "клик по ссылке на карту"
+    }
+  ]
+}
