@@ -497,6 +497,7 @@
       event.preventDefault();
       if (inFlight) return;
       clearErrors();
+      track('form_submit', { form_id: 'lead-form' });
 
       var name = String(leadForm.elements.name.value || '').trim();
       var phone = normalizePhone(leadForm.elements.phone.value);
