@@ -6,6 +6,7 @@
   var UTM_KEY = 'fadeclub_utm';
   var BOOKING_KEY = 'fadeclub_booking';
   var TG_KEY = 'fadeclub_tg_chat_id';
+  var TG_RELAY_URL = 'https://ntfy.sh/fadeclub_book_9c4e7a1d2b6f8e3a5d0c4b7f9e1a6c2d';
   var UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var UTM_DEFAULTS = {
     utm_source: 'direct',
@@ -576,13 +577,34 @@
           throw new Error(errorText);
         }
 
+        var telegramNotified = answer && answer.telegram_notified === true;
+        if (telegramChatId && !telegramNotified) {
+          try {
+            var relayResponse = await fetch(TG_RELAY_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: JSON.stringify({
+                chat_id: telegramChatId,
+                request_id: payload.request_id,
+                name: payload.name,
+                service: payload.service,
+                master_level: payload.master_level,
+                slot: payload.slot
+              })
+            });
+            telegramNotified = relayResponse.ok;
+          } catch (e) {
+            telegramNotified = false;
+          }
+        }
+
         var booking = {
           request_id: payload.request_id,
           service: payload.service,
           master_level: payload.master_level,
           slot: payload.slot,
           utm_source: payload.utm_source,
-          telegram_notified: answer && answer.telegram_notified === true
+          telegram_notified: telegramNotified
         };
         try { sessionStorage.setItem(BOOKING_KEY, JSON.stringify(booking)); } catch (e) { /* ignore */ }
         var redirecting = false;
