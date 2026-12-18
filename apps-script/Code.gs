@@ -27,10 +27,16 @@ function json(data) {
 /** Однократная подготовка листа: заголовки, проверка status, условное форматирование. */
 function setupLeadsSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetTimeZone('Europe/Moscow');
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   sheet.setFrozenRows(1);
+  const maxDataRows = Math.max(sheet.getMaxRows() - 1, 1);
+  // Телефон — текст («+7» и 10 цифр), иначе Google Таблицы превращают его в число без плюса.
+  sheet.getRange(2, 4, maxDataRows, 1).setNumberFormat('@');
+  // created_at — единый формат даты и времени (МСК).
+  sheet.getRange(2, 2, maxDataRows, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss');
 
   // status — только значения из списка; неверный ввод отклоняется проверкой данных.
   const statusRange = sheet.getRange(2, 13, Math.max(sheet.getMaxRows() - 1, 1), 1);
@@ -60,6 +66,30 @@ function setupLeadsSheet() {
       .build()
   ];
   sheet.setConditionalFormatRules(rules);
+
+  // Если строки уже были записаны до форматирования, возвращаем «+» к телефону.
+  const lastRow = sheet.getLastRow();
+  if (lastRow >= 2) {
+    const phoneRange = sheet.getRange(2, 4, lastRow - 1, 1);
+    const phones = phoneRange.getValues();
+    let changed = false;
+    const fixed = phones.map(function (row) {
+      const value = row[0];
+      if (typeof value === 'number' && /^7\d{10}$/.test(String(value))) {
+        changed = true;
+        return ['+' + String(value)];
+      }
+      if (typeof value === 'string' && /^7\d{10}$/.test(value.trim())) {
+        changed = true;
+        return ['+' + value.trim()];
+      }
+      return [value];
+    });
+    if (changed) {
+      phoneRange.setNumberFormat('@');
+      phoneRange.setValues(fixed);
+    }
+  }
   return 'Лист leads готов: ' + HEADERS.length + ' столбцов, статусы ' + STATUSES.join(', ');
 }
 
@@ -181,10 +211,14 @@ function doPost(e) {
 
     // created_at и status = new ставит приёмник; status из браузера игнорируется.
     const createdAt = Utilities.formatDate(new Date(), 'Europe/Moscow', 'yyyy-MM-dd HH:mm:ss');
-    sheet.appendRow([
+    const nextRow = sheet.getLastRow() + 1;
+    // Формат ячеек задаём до записи, чтобы телефон с «+» и created_at не искажались.
+    sheet.getRange(nextRow, 2).setNumberFormat('yyyy-mm-dd hh:mm:ss');
+    sheet.getRange(nextRow, 4).setNumberFormat('@');
+    sheet.getRange(nextRow, 1, 1, HEADERS.length).setValues([[
       requestId, createdAt, name, phone, email, service, masterLevel, slot,
       utmSource, utmMedium, utmCampaign, utmContent, 'new'
-    ]);
+    ]]);
 
     return json({ ok: true, request_id: requestId });
   } catch (err) {
