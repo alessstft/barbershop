@@ -19,7 +19,7 @@
 | Папка | Файл(ы) | Что снять |
 |---|---|---|
 | `screens/ga4/` | `<имя_события>.png` для всех 20 событий раздела 4.2 | события в GA4 DebugView с раскрытыми параметрами (обязательно `generate_lead`, `form_error`, `slot_select`, `service_view`, `cta_click`) — нужен вход в интерфейс GA4 |
-| `screens/utm/` | `traffic-acquisition.png` | отчёт `Session source / medium` за период наблюдения 24–48 часов, не меньше 6 разных пар |
+| `screens/utm/` | `traffic-acquisition.png`; уже есть `short-links-check.md` | отчёт `Session source / medium` за период наблюдения 24–48 часов, не меньше 6 разных пар; короткие ссылки U-05–U-08 через `clck.ru` созданы и проверены следованием (все метки сохраняются, HTTP 200) |
 | `screens/instagram/` | скриншоты 7.2: публикации/Reels `СТРИЖКА` и `ПОДАРОК`, ответы ManyChat в комментариях, Direct с кнопкой и ссылкой U-02 / U-03, адресные строки с метками, строка заявки в таблице и `generate_lead` | после запуска ManyChat и публикаций |
 | `screens/reports/` | `snapshot.png`, `user-acquisition.png`, `traffic-campaign.png`, `traffic-content.png`, `landing-source.png`, `pages.png`, `events.png`, `key-events.png`, `tech.png`, `comparison.png`, `library.png` | стандартные отчёты 8.1 (данные GA4 ещё обрабатываются, нужен период 24–48 ч) |
 | `screens/explore/` | `free-form.png`, `funnel-open.png`, `funnel-closed.png`, `funnel-realtime.png`, `path.png`, `reverse-path.png` | исследования 8.2 с индикатором качества данных |
