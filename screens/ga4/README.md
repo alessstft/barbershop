@@ -26,4 +26,4 @@
 
 В Realtime подтверждены `page_view` (4), `session_start` (2), `cta_click` (1), `first_visit` (1), `user_engagement` (1).
 
-Стандартный отчёт за 17–18.12.2026 через Data API пока пуст: данные ещё не обработаны (нужно 24–48 часов). Скриншоты DebugView и отчётов в интерфейсе GA4 ещё не сняты.
+Стандартный отчёт за 17–18.12.2026 через Data API пока пуст: данные ещё не обработаны (нужно 24–48 часов). Realtime API 18.12.2026 подтверждает `page_view`, `session_start`, `first_visit` (1 активный пользователь, Россия). Атрибуция ресурса (Admin API v1alpha `attributionSettings`): модель `PAID_AND_ORGANIC_CHANNELS_DATA_DRIVEN` (Data-driven), окно 30 дней для acquisition conversion events и 90 дней для other conversion events; retention событий 2 месяца, пользователей 14 месяцев. Скриншоты DebugView и отчётов в интерфейсе GA4 ещё не сняты; Custom insight не создан.
