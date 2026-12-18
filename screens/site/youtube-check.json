@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-18T08:12:52.957Z",
+  "linkAudit": {
+    "social": [
+      {
+        "network": "youtube",
+        "href": "https://www.youtube.com/@fadeclub_barber",
+        "text": "YouTube"
+      },
+      {
+        "network": "telegram",
+        "href": "https://t.me/fadeclub_manager",
+        "text": "Telegram"
+      }
+    ],
+    "instagramVk": 0,
+    "footerTitle": "Соцсети и мессенджеры"
+  },
+  "socialEvent": [
+    {
+      "network": "youtube",
+      "page_section": "footer"
+    }
+  ],
+  "mobileAudit": [
+    {
+      "path": "/index.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/services.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/masters.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/works.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/style-quiz.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/contacts.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/privacy.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    },
+    {
+      "path": "/404.html",
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "instagramVk": 0,
+      "socials": [
+        "youtube",
+        "telegram"
+      ]
+    }
+  ],
+  "consoleErrors": []
+}

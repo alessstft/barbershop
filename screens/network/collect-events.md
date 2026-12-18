@@ -1,15 +1,17 @@
 # Проверка событий в Network (запросы `collect`)
 
+> **Историческая отметка:** захват выполнен 18.12.2026 до замены соцсетей, поэтому в сохранённых запросах ниже используются прежние метки `utm_source=instagram` / `lead_source=instagram` и `network=instagram`. После замены соцсетей актуальны только `youtube` и `telegram`; текущий реестр — `pair-03/docs/utm.csv`, актуальная проверка сайта — `screens/site/youtube-check.json`. Сырые логи не переписывались.
+
 Проверка выполнена 18.12.2026 в headless Chrome 158 (1280×900) на опубликованном сайте Vercel: https://tz-09-barbershop-feyd-klab-nine.vercel.app.
 
 Во всех перехваченных запросах `google-analytics.com/g/collect` параметр `tid=G-VYX9BWJ7T5` — новый поток ресурса «ФЕЙД КЛАБ — сайт».
 UTM-метки U-01 (`utm_source=instagram`, `utm_medium=social`, `utm_campaign=first_visit_nov_2026`, `utm_content=bio`) сохраняются в `dl` и `sessionStorage`.
 
 **Как снимались доказательства:**
-- Реальная контрольная заявка «Приёмка ТЗ-09/2026» на 19.12.2026 18:00 отправлена в Apps Script в первом прогоне; открылась `thanks.html` с номером `REQ-BB636F53-9519-49DC-A451-BE6C33231AAC` (скриншот `screens/site/desktop/thanks.png`), строка должна быть в листе `leads`.
+- Реальная контрольная заявка «Приёмка ТЗ-09/2026» на 19.12.2026 18:00 отправлена в Apps Script в первом прогоне; открылась `thanks.html` с номером `REQ-BB636F53-9519-49DC-A451-BE6C33231AAC` (скриншот `screens/site/desktop/thanks.png`), строка есть в листе `leads` (всего 9 строк данных; выгрузка — `pair-04/leads.csv`). Повтор того же `request_id` через `/exec` вернул `duplicate_request_id`, телефон `123` — `invalid_phone` (`receiver-check.md`).
 - Повторные прогоны для перехвата событий выполнялись с подменой ответа Apps Script на `{"ok":true}` через CDP Fetch, чтобы не создавать дубли строк в Google Таблице.
 - GA4 отправляет события пакетами (POST, несколько событий в теле через перевод строки), поэтому в скрипте тело запроса разбиралось построчно.
-- Скриншоты DebugView (`screens/ga4/<событие>.png`) нужно снять вручную в браузере с расширением Google Analytics Debugger — из headless-браузера без входа в аккаунт GA4 это недоступно.
+- Скриншоты DebugView (`screens/ga4/<событие>.png`) нужно снять вручную в браузере с включённым debug-режимом (Tag Assistant Companion / tagassistant.google.com или временный `debug_mode: true`) — из headless-браузера без входа в аккаунт GA4 это недоступно.
 
 ## Все 20 событий раздела 4.2
 
@@ -61,7 +63,8 @@ slot_select: en=slot_select
 - `file_download-check.txt` — вывод проверки `file_download` (Enhanced measurement, один запрос после отката дублирующего `data-event`).
 - `form_submit-check.txt` — вывод проверки `form_submit` и `form_error` после добавления явного `track('form_submit')` в `js/form.js`.
 - `collect-events.json` — машиночитаемый список 20 событий и параметров.
+- `receiver-check.md` — реальные проверки `/exec`: повтор `request_id` → `duplicate_request_id`, телефон `123` → `invalid_phone`, статусы `visited` / `no_show`.
 
 ## Что осталось снять вручную (GA4 DebugView)
 
-В `screens/ga4/` нужны 20 скриншотов `<имя_события>.png` из DebugView с раскрытыми параметрами. Включите расширение Google Analytics Debugger, обновите сайт, откройте Admin → Data display → DebugView и пройдите события по чек-листу выше.
+В `screens/ga4/` нужны 20 скриншотов `<имя_события>.png` из DebugView с раскрытыми параметрами. Включи debug-режим через Tag Assistant Companion (tagassistant.google.com) или временный `debug_mode: true`, обнови сайт, открой GA4 → Администрирование → Отображение данных → DebugView и пройди события по чек-листу выше. Настройки ресурса (7 параметров и 3 ключевых события) уже созданы — см. `screens/ga4/README.md`.
