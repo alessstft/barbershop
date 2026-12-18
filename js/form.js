@@ -6,7 +6,7 @@
   var UTM_KEY = 'fadeclub_utm';
   var BOOKING_KEY = 'fadeclub_booking';
   var TG_KEY = 'fadeclub_tg_chat_id';
-  var TG_RELAY_URL = 'https://ntfy.sh/fadeclub_book_9c4e7a1d2b6f8e3a5d0c4b7f9e1a6c2d';
+  var TG_RELAY_URL = '/api/notify';
   var UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var UTM_DEFAULTS = {
     utm_source: 'direct',
