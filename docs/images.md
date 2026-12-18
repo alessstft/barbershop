@@ -55,7 +55,7 @@
 | Файл | Как сделан |
 |---|---|
 | `site/files/price.pdf` | собран локально PyMuPDF по данным раздела 2 ТЗ (цены, сертификаты, режим работы); скачивается по ссылке с `download` |
-| `pair-03/docs/qr-u-12.png` | QR-код полной ссылки U-12 с реальным адресом GitHub Pages (`https://alessstft.github.io/barbershop/contacts.html?utm_source=card_qr&...`) через API qrserver.com; перегенерирован после публикации |
-| `pair-03/docs/afisha.pdf` | афиша A4 с QR-кодом U-12, акцией «Первая стрижка −20 %», адресом и ссылкой https://alessstft.github.io/barbershop/, собрана локально PIL + PyMuPDF |
+| `pair-03/docs/qr-u-12.png` | QR-код полной ссылки U-12 с итоговым адресом Vercel (`https://tz-09-barbershop-feyd-klab-nine.vercel.app/contacts.html?utm_source=card_qr&utm_medium=qr&utm_campaign=repeat_visit_2026&utm_content=master_card`) через API qrserver.com; перегенерирован 18.12.2026 после публикации на Vercel |
+| `pair-03/docs/afisha.pdf` | афиша A4 с QR-кодом U-12, акцией «Первая стрижка −20 %», адресом и ссылкой https://tz-09-barbershop-feyd-klab-nine.vercel.app/, собрана локально PIL + PyMuPDF; пересобрана 18.12.2026 под домен Vercel |
 
 Все изображения — учебные, организация и реквизиты в ТЗ вымышлены; фото с Unsplash не являются фотографиями реальных мастеров «Фейд Клаб».
