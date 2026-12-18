@@ -5,6 +5,10 @@
  * Развернуть как веб-приложение (Execute as: Me; Who has access: Anyone),
  * скопировать URL, оканчивающийся на /exec, и вставить его в data-endpoint
  * формы contacts.html. Пароли и ключи в коде не хранятся.
+ *
+ * Подтверждение записи в Telegram: в свойствах скрипта (Настройки проекта →
+ * Свойства скрипта) добавьте TELEGRAM_BOT_TOKEN = токен бота из BotFather.
+ * После изменения кода разверните новую версию веб-приложения (тот же /exec).
  */
 
 const SHEET_NAME = 'leads';
@@ -17,11 +21,63 @@ const SERVICES = ['haircut', 'beard', 'combo', 'kids', 'father_son', 'gift_card'
 const MASTER_LEVELS = ['any', 'barber', 'top', 'brand'];
 const STATUSES = ['new', 'confirmed', 'reminded', 'visited', 'no_show'];
 const MAX_TEXT = 200;
+const SERVICE_LABELS = {
+  haircut: 'Стрижка',
+  beard: 'Моделирование бороды',
+  combo: 'Стрижка + борода',
+  kids: 'Детская стрижка (до 12 лет)',
+  father_son: '«Отец + сын»',
+  gift_card: 'Сертификат'
+};
+const MASTER_LABELS = {
+  any: 'Любой мастер',
+  barber: 'Барбер',
+  top: 'Топ-барбер',
+  brand: 'Бренд-барбер'
+};
+const SITE_URL = 'https://tz-09-barbershop-feyd-klab-nine.vercel.app/';
 
 function json(data) {
   return ContentService
     .createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function formatSlotRu(slot) {
+  var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(String(slot || ''));
+  return m ? m[3] + '.' + m[2] + '.' + m[1] + ', ' + m[4] : String(slot || '');
+}
+
+/** Отправляет клиенту подтверждение записи в Telegram (токен — в свойствах скрипта). */
+function notifyTelegramBooking(chatId, booking) {
+  var id = String(chatId || '').trim();
+  if (!/^\d{5,20}$/.test(id)) return false;
+  var token = String(PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN') || '').trim();
+  if (!token) return false;
+  var serviceLabel = SERVICE_LABELS[booking.service] || booking.service;
+  var masterLabel = MASTER_LABELS[booking.masterLevel] || booking.masterLevel;
+  var text = '✅ Вы успешно записаны в барбершоп «Фейд Клаб»!\n\n' +
+    'Здравствуйте, ' + booking.name + '!\n' +
+    'Номер записи: ' + booking.requestId + '\n' +
+    'Услуга: ' + serviceLabel + '\n' +
+    'Мастер: ' + masterLabel + '\n' +
+    'Дата и время: ' + formatSlotRu(booking.slot) + '\n' +
+    'Адрес: 614 111, г. Новоозёрск, ул. Кузнечная, д. 5\n' +
+    'Телефон: +7 (900) 909-09-90\n' +
+    'Сайт: ' + SITE_URL;
+  try {
+    var response = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify({ chat_id: id, text: text, disable_web_page_preview: true }),
+      muteHttpExceptions: true
+    });
+    var parsed = null;
+    try { parsed = JSON.parse(response.getContentText()); } catch (e) { parsed = null; }
+    return response.getResponseCode() === 200 && !!parsed && parsed.ok === true;
+  } catch (err) {
+    return false;
+  }
 }
 
 /** Однократная подготовка листа: заголовки, проверка status, условное форматирование. */
@@ -220,7 +276,20 @@ function doPost(e) {
       utmSource, utmMedium, utmCampaign, utmContent, 'new'
     ]]);
 
-    return json({ ok: true, request_id: requestId });
+    // Если клиент пришёл из Telegram-бота, отправляем ему подтверждение в чат.
+    const telegramChatId = String(p.telegram_chat_id || '').trim();
+    let telegramNotified = false;
+    if (/^\d{5,20}$/.test(telegramChatId)) {
+      telegramNotified = notifyTelegramBooking(telegramChatId, {
+        requestId: requestId,
+        name: name,
+        service: service,
+        masterLevel: masterLevel,
+        slot: slot
+      });
+    }
+
+    return json({ ok: true, request_id: requestId, telegram_notified: telegramNotified });
   } catch (err) {
     return json({ ok: false, error: 'server_error', message: String(err) });
   }

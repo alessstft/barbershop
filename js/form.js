@@ -5,6 +5,7 @@
 
   var UTM_KEY = 'fadeclub_utm';
   var BOOKING_KEY = 'fadeclub_booking';
+  var TG_KEY = 'fadeclub_tg_chat_id';
   var UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
   var UTM_DEFAULTS = {
     utm_source: 'direct',
@@ -94,6 +95,29 @@
     }
   }
   fillUtmHidden();
+
+  /* ---------- Telegram chat_id: бот передаёт его в ссылке «Записаться на сайте» ---------- */
+  function loadTelegramChatId() {
+    var query = new URLSearchParams(window.location.search);
+    var saved = '';
+    try { saved = String(sessionStorage.getItem(TG_KEY) || ''); } catch (e) { saved = ''; }
+    var fromQuery = String(query.get('tg_id') || '').trim();
+    if (/^\d{5,20}$/.test(fromQuery)) {
+      saved = fromQuery;
+      try { sessionStorage.setItem(TG_KEY, saved); } catch (e) { /* приватный режим */ }
+    }
+    return /^\d{5,20}$/.test(saved) ? saved : '';
+  }
+  var telegramChatId = loadTelegramChatId();
+  function fillTelegramHidden() {
+    var field = document.getElementById('telegram_chat_id');
+    if (field && telegramChatId) field.value = telegramChatId;
+    var note = document.getElementById('telegram-note');
+    if (note && telegramChatId) {
+      note.textContent = 'Подтверждение записи придёт вам в Telegram после отправки формы.';
+    }
+  }
+  fillTelegramHidden();
 
   /* ---------- Доступность кликабельных карточек мастеров ---------- */
   document.querySelectorAll('.master-card[tabindex="0"]').forEach(function (card) {
@@ -527,6 +551,8 @@
         payload[key] = String(value);
       });
       payload.phone = phone;
+      if (telegramChatId) payload.telegram_chat_id = telegramChatId;
+      else delete payload.telegram_chat_id;
       if (!payload.request_id) {
         payload.request_id = 'REQ-' + uuid();
         if (requestIdField) requestIdField.value = payload.request_id;
@@ -555,7 +581,8 @@
           service: payload.service,
           master_level: payload.master_level,
           slot: payload.slot,
-          utm_source: payload.utm_source
+          utm_source: payload.utm_source,
+          telegram_notified: answer && answer.telegram_notified === true
         };
         try { sessionStorage.setItem(BOOKING_KEY, JSON.stringify(booking)); } catch (e) { /* ignore */ }
         var redirecting = false;
@@ -590,9 +617,11 @@
     var bookingFromStorage = null;
     try { bookingFromStorage = JSON.parse(sessionStorage.getItem(BOOKING_KEY) || 'null'); } catch (e) { bookingFromStorage = null; }
     var icsButton = document.getElementById('ics-download');
+    var tgNote = document.getElementById('booking-tg-note');
     if (bookingFromStorage && bookingFromStorage.request_id && bookingFromStorage.slot) {
       thanksDetails.hidden = false;
       if (thanksEmpty) thanksEmpty.hidden = true;
+      if (tgNote) tgNote.hidden = bookingFromStorage.telegram_notified !== true;
       var idEl = document.getElementById('booking-id');
       var serviceEl = document.getElementById('booking-service');
       var masterEl = document.getElementById('booking-master');

@@ -34,7 +34,8 @@ TEXT_GREETING = (
     "Здравствуйте! Это бот барбершопа «Фейд Клаб».\n\n"
     f"Сайт барбершопа: {SITE_URL}\n\n"
     "На сайте можно посмотреть услуги и цены, мастеров и работы, "
-    "а также записаться онлайн."
+    "а также записаться онлайн. После записи через кнопку ниже "
+    "подтверждение придёт вам в этот чат."
 )
 
 
@@ -52,13 +53,14 @@ def api(method: str, **params):
     return payload.get("result")
 
 
-def keyboard() -> dict:
+def keyboard(chat_id: int) -> dict:
+    booking_url = f"{SITE_URL}contacts.html?tg_id={int(chat_id)}"
     return {
         "inline_keyboard": [
-            [{"text": "Открыть сайт", "url": SITE_URL}],
+            [{"text": "Записаться на сайте", "url": booking_url}],
             [
+                {"text": "Открыть сайт", "url": SITE_URL},
                 {"text": "Услуги и цены", "url": SITE_URL + "services.html"},
-                {"text": "Записаться", "url": SITE_URL + "contacts.html"},
             ],
         ]
     }
@@ -69,7 +71,7 @@ def send_site_link(chat_id: int, text: str = TEXT_GREETING) -> None:
         "sendMessage",
         chat_id=chat_id,
         text=text,
-        reply_markup=keyboard(),
+        reply_markup=keyboard(chat_id),
         disable_web_page_preview=False,
     )
 
@@ -92,7 +94,8 @@ def handle_update(update: dict) -> None:
         send_site_link(
             chat_id,
             "Сайт барбершопа «Фейд Клаб»: " + SITE_URL + "\n\n"
-            "Записаться онлайн: " + SITE_URL + "contacts.html",
+            "Нажмите «Записаться на сайте» — после заполнения формы "
+            "подтверждение записи придёт вам в этот чат.",
         )
 
 

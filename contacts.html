@@ -77,6 +77,7 @@
         <input type="hidden" name="utm_medium" value="">
         <input type="hidden" name="utm_campaign" value="">
         <input type="hidden" name="utm_content" value="">
+        <input type="hidden" name="telegram_chat_id" id="telegram_chat_id" value="">
         <div class="field">
           <label for="name">Имя *</label>
           <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="60" required>
@@ -124,6 +125,7 @@
           <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. *</span>
         </label>
         <p class="error" id="error-consent" role="alert"></p>
+        <p class="section-note" id="telegram-note">Чтобы получить подтверждение записи в Telegram, откройте <a href="https://t.me/fadeclub_manager_bot?start=booking" target="_blank" rel="noopener" data-event="messenger_click" data-messenger="telegram">бота @fadeclub_manager_bot</a>, нажмите «Записаться на сайте» и заполните форму — подтверждение придёт в чат.</p>
         <div class="btn-row"><button type="submit" class="btn">Записаться</button></div>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         <p id="utm-line" class="utm-line"></p>
